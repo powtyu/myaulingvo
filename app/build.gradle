@@ -1,0 +1,27 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'app.myaulingvo'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'app.myaulingvo'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '2.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

@@ -1,0 +1,1107 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}img{max-width:100%}html{-webkit-text-size-adjust:100%}body{margin:0}</style><title>Мяулингво</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Приложение для изучения немецкого: слова от A1 до B2 с безлимитными раундами, режимы как в Quizlet (карточки, тест, пары, письмо), тест на уровень, грамматика, произношение, тексты, календарь прогресса и чат с коричневым британским котёнком. Милый интерфейс в стиле кавай и coquette с розовой лентой.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+/* Layout: одна колонка в стиле мобильного приложения, нижняя навигация из четырёх вкладок, всё на круглых «наклейках» с мягкой тенью-ступенькой. */
+:root{
+  --bg:#f5f0fc; --surface:#ffffff; --surface-2:#eee7f9; --fg:#3a3150; --muted:#776c93;
+  --line:#e0d6f0; --edge:#d8cdec; --dot:rgba(150,120,200,.16);
+  --pink:#ff8db3; --pink-edge:#e56b96; --pink-soft:#ffe0ec; --pink-ink:#b8285f; --on-pink:#4a1230;
+  --mint:#86dcc3; --mint-edge:#55b99c; --mint-soft:#d9f5ec; --on-mint:#124035; --mint-ink:#1c7a64;
+  --sun:#ffc96b;
+  --fur:#9eabc4; --fur-dark:#7d8aa8; --fur-light:#c6cee0; --eye:#f0a02e; --blush:#ff9db9; --pink-ear:#f6bccb; --whisk:#8793b0;
+  --r:24px;
+  --font:"Nunito","Zen Maru Gothic","Jua",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1c1830; --surface:#29233f; --surface-2:#352e52; --fg:#f1ecfc; --muted:#aaa0c8;
+    --line:#3c3560; --edge:#120f22; --dot:rgba(255,255,255,.05);
+    --pink:#ff9ec0; --pink-edge:#d46a92; --pink-soft:#4a2b45; --pink-ink:#ffb3cf; --on-pink:#41102b;
+    --mint:#7bd6bb; --mint-edge:#4aa68b; --mint-soft:#1f3f3b; --on-mint:#0f3a30; --mint-ink:#8fe3cb;
+    --whisk:#9aa5c2;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1c1830; --surface:#29233f; --surface-2:#352e52; --fg:#f1ecfc; --muted:#aaa0c8;
+  --line:#3c3560; --edge:#120f22; --dot:rgba(255,255,255,.05);
+  --pink:#ff9ec0; --pink-edge:#d46a92; --pink-soft:#4a2b45; --pink-ink:#ffb3cf; --on-pink:#41102b;
+  --mint:#7bd6bb; --mint-edge:#4aa68b; --mint-soft:#1f3f3b; --on-mint:#0f3a30; --mint-ink:#8fe3cb;
+  --whisk:#9aa5c2;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background-color:var(--bg); color:var(--fg);
+  background-image:radial-gradient(var(--dot) 1.6px, transparent 1.8px); background-size:26px 26px;
+  font-family:var(--font); font-size:16px; line-height:1.45;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-top:10px; padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px));
+}
+button,select,input{font-family:inherit}
+:focus-visible{outline:3px solid var(--pink); outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.app{max-width:540px; margin:0 auto}
+
+/* header */
+.top{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 0 14px}
+.brand{display:flex; align-items:center; gap:8px; font-size:22px; font-weight:900; letter-spacing:.2px}
+.brand svg{width:26px; height:26px; fill:var(--pink); flex:none}
+.lang{
+  appearance:none; -webkit-appearance:none; background-color:var(--surface); color:var(--fg);
+  border:2px solid var(--line); border-radius:999px; padding:8px 34px 8px 14px; font-weight:800; font-size:14px;
+  box-shadow:0 3px 0 var(--edge); cursor:pointer; max-width:60vw;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5l5.5 5.5 5.5-5.5' fill='none' stroke='%239a8fb8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 13px center;
+}
+
+/* building blocks */
+.card{background:var(--surface); border:2px solid var(--line); border-radius:var(--r); box-shadow:0 5px 0 var(--edge); padding:16px; min-width:0}
+.stack{display:grid; gap:16px}
+.view[hidden]{display:none}
+.btn{
+  font-weight:900; font-size:16px; border:0; border-radius:999px; padding:13px 22px; cursor:pointer;
+  background:var(--pink); color:var(--on-pink); box-shadow:0 4px 0 var(--pink-edge);
+  transition:transform .08s, box-shadow .08s;
+}
+.btn:active{transform:translateY(3px); box-shadow:0 1px 0 var(--pink-edge)}
+.btn.mint{background:var(--mint); color:var(--on-mint); box-shadow:0 4px 0 var(--mint-edge)}
+.btn.mint:active{box-shadow:0 1px 0 var(--mint-edge)}
+.btn.soft{background:var(--pink-soft); color:var(--pink-ink); box-shadow:0 4px 0 var(--line)}
+.btn.soft:active{box-shadow:0 1px 0 var(--line)}
+.btn.block{width:100%}
+.btn.sm{padding:9px 16px; font-size:14px}
+.chip{
+  border:2px solid var(--line); background:var(--surface); color:var(--fg); border-radius:999px;
+  padding:7px 16px; font-weight:800; cursor:pointer;
+}
+.chip[aria-pressed="true"]{background:var(--pink-soft); border-color:var(--pink); color:var(--pink-ink)}
+.round{
+  width:44px; height:44px; flex:none; border-radius:50%; border:2px solid var(--line); background:var(--surface);
+  color:var(--pink-ink); display:grid; place-items:center; cursor:pointer; box-shadow:0 3px 0 var(--edge);
+}
+.round svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+.round:active{transform:translateY(2px); box-shadow:0 1px 0 var(--edge)}
+.round[disabled]{opacity:.4; cursor:default}
+.muted{color:var(--muted)}
+.h2{font-size:22px; font-weight:900}
+.sub{font-size:14px; color:var(--muted); font-weight:700}
+
+/* cat */
+.cat-wrap{animation:bob 4.2s ease-in-out infinite}
+.cat{width:100%; height:auto; display:block; overflow:visible}
+.cat .eyes{transform-box:fill-box; transform-origin:center; animation:blink 5.5s infinite}
+.cat .tail{transform-box:fill-box; transform-origin:0% 100%; animation:wag 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes wag{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+
+/* home */
+.hero{display:grid; grid-template-columns:150px minmax(0,1fr); gap:16px; align-items:center}
+.bubble{position:relative; background:var(--surface); border:2px solid var(--line); border-radius:20px; padding:12px 14px; font-weight:800; box-shadow:0 4px 0 var(--edge)}
+.bubble::before{content:""; position:absolute; left:-9px; top:50%; width:14px; height:14px; background:var(--surface); border-left:2px solid var(--line); border-bottom:2px solid var(--line); transform:translateY(-50%) rotate(45deg)}
+.goal{display:grid; grid-template-columns:116px minmax(0,1fr); gap:16px; align-items:center}
+.ring{position:relative; width:116px; height:116px}
+.ring svg{width:100%; height:100%; transform:rotate(-90deg)}
+.ring .num{position:absolute; inset:0; display:grid; place-content:center; text-align:center; font-weight:900; font-size:26px; line-height:1}
+.ring .num small{font-size:12px; color:var(--muted); font-weight:800; margin-top:4px}
+.facts{display:grid; gap:8px; margin:0}
+.facts div{display:flex; justify-content:space-between; gap:8px; align-items:baseline; font-weight:800}
+.facts dt{color:var(--muted); font-size:14px}
+.facts dd{margin:0; font-size:18px; font-weight:900}
+.setrow{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.chips{display:flex; gap:8px; flex-wrap:wrap}
+
+/* cards */
+.studyhead{display:flex; align-items:center; gap:12px}
+.studyhead .mini{width:64px; flex:none}
+.studyhead .grow{flex:1; min-width:0; display:grid; gap:8px}
+.bar{height:12px; background:var(--surface-2); border-radius:999px; overflow:hidden}
+.bar i{display:block; height:100%; background:var(--mint); border-radius:999px; transition:width .3s}
+.stage{position:relative}
+.spk{position:absolute; top:12px; right:12px; z-index:2}
+.flip{perspective:1100px; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.flip-in{position:relative; min-height:292px; transform-style:preserve-3d; transition:transform .55s cubic-bezier(.3,1.25,.5,1)}
+.is-flipped .flip-in{transform:rotateY(180deg)}
+.face{
+  position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; text-align:center;
+  padding:22px; border-radius:var(--r); background:var(--surface); border:2px solid var(--line); box-shadow:0 5px 0 var(--edge); overflow:hidden;
+}
+.face.back{transform:rotateY(180deg); background:var(--mint-soft); border-color:var(--mint)}
+.tag{font-size:12px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.word{font-size:clamp(36px,11vw,58px); font-weight:800; line-height:1.15; overflow-wrap:anywhere; max-width:100%}
+.word.long{font-size:clamp(24px,7vw,34px)}
+.tap{font-size:13px; color:var(--muted); font-weight:700; margin-top:6px}
+.trans{font-size:clamp(26px,8vw,36px); font-weight:900; line-height:1.2; overflow-wrap:anywhere}
+.read{font-size:20px; font-weight:800; color:var(--mint-ink); overflow-wrap:anywhere}
+.orig{font-size:15px; color:var(--muted); font-weight:700; overflow-wrap:anywhere}
+.answers{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; opacity:0; visibility:hidden; transition:opacity .2s}
+.answers.show{opacity:1; visibility:visible}
+.done{text-align:center; display:grid; gap:12px; justify-items:center; padding:20px 16px 22px}
+.done .cat-wrap{width:170px}
+.addpanel{display:grid; gap:12px}
+.addpanel[hidden]{display:none}
+.field{display:grid; gap:4px}
+.field label{font-size:13px; font-weight:800; color:var(--muted)}
+.field input{
+  width:100%; border:2px solid var(--line); background:var(--bg); color:var(--fg); border-radius:16px;
+  padding:11px 14px; font-size:16px; font-weight:700;
+}
+.mine{display:flex; gap:8px; flex-wrap:wrap}
+.mine span{display:inline-flex; align-items:center; gap:6px; background:var(--surface-2); border-radius:999px; padding:5px 6px 5px 12px; font-weight:800; font-size:14px; max-width:100%}
+.mine button{border:0; background:var(--surface); color:var(--pink-ink); width:24px; height:24px; border-radius:50%; font-weight:900; cursor:pointer; line-height:1}
+
+/* alphabet */
+.detail{display:grid; grid-template-columns:104px minmax(0,1fr); gap:14px; align-items:center}
+.big{
+  height:104px; display:grid; place-items:center; border-radius:22px; background:var(--pink-soft); color:var(--pink-ink);
+  font-size:56px; font-weight:800; line-height:1; border:2px solid var(--pink);
+}
+.dinfo{display:grid; gap:4px; min-width:0}
+.dinfo .rom{font-size:24px; font-weight:900; overflow-wrap:anywhere}
+.dinfo .ruread{font-weight:800; color:var(--muted)}
+.dinfo .note{font-size:14px; font-weight:700; color:var(--muted); margin-top:2px}
+.dbtns{grid-column:1 / -1; display:flex; gap:12px; align-items:center}
+.dbtns .btn{flex:1}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(66px,1fr)); gap:10px}
+.tile{
+  position:relative; aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  border:2px solid var(--line); background:var(--surface); color:var(--fg); border-radius:18px; cursor:pointer; box-shadow:0 3px 0 var(--edge); padding:2px; min-width:0;
+}
+.tile b{font-size:26px; font-weight:800; line-height:1.1}
+.tile small{font-size:11px; font-weight:800; color:var(--muted); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.tile[aria-pressed="true"]{border-color:var(--pink); background:var(--pink-soft)}
+.tile.ok{background:var(--mint-soft); border-color:var(--mint)}
+.tile.ok[aria-pressed="true"]{border-color:var(--pink)}
+.tile.ok::after{content:""; position:absolute; top:5px; right:5px; width:9px; height:9px; border-radius:50%; background:var(--mint-edge)}
+
+/* calendar */
+.calhead{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.calhead .h2{text-align:center; flex:1}
+.dow,.days{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px}
+.dow{margin:12px 0 6px; text-align:center; font-size:12px; font-weight:900; color:var(--muted)}
+.day{
+  position:relative; aspect-ratio:1; border:2px solid transparent; background:var(--surface-2); border-radius:14px; color:var(--fg);
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:3px 0 0; font-weight:800; font-size:13px; cursor:pointer; min-width:0;
+}
+.day.blank{background:transparent; cursor:default}
+.day.future{opacity:.5}
+.day .paw{width:60%; height:60%; margin-top:-1px; fill:var(--line)}
+.day.some .paw{fill:var(--pink-soft); stroke:var(--pink); stroke-width:1.6}
+.day.full{background:var(--pink-soft)}
+.day.full .paw{fill:var(--pink); stroke:none}
+.day.today{border-color:var(--pink-ink)}
+.day[aria-pressed="true"]{box-shadow:0 0 0 3px var(--mint)}
+.legend{display:flex; gap:16px; flex-wrap:wrap; font-size:13px; font-weight:800; color:var(--muted); margin-top:12px}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend .paw{width:18px; height:18px}
+.stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; text-align:center}
+.stats b{display:block; font-size:28px; font-weight:900; line-height:1.1}
+.stats span{font-size:12px; font-weight:800; color:var(--muted)}
+.dayinfo{margin-top:12px; font-weight:800; text-align:center}
+
+/* nav */
+.nav{
+  position:fixed; left:0; right:0; bottom:0; z-index:5; display:flex; justify-content:center; pointer-events:none;
+  padding:12px max(12px, env(safe-area-inset-left, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-right, 0px));
+  background:linear-gradient(to top, var(--bg) 55%, transparent);
+}
+.navin{
+  pointer-events:auto; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; width:100%; max-width:480px;
+  background:var(--surface); border:2px solid var(--line); border-radius:28px; padding:6px; box-shadow:0 5px 0 var(--edge);
+}
+.tab{display:flex; flex-direction:column; align-items:center; gap:2px; border:0; background:transparent; color:var(--muted); font-weight:800; font-size:11.5px; padding:8px 2px; border-radius:22px; cursor:pointer}
+.tab svg{width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.tab[aria-selected="true"]{background:var(--pink-soft); color:var(--pink-ink)}
+
+@media (max-width:400px){
+  .hero{grid-template-columns:116px minmax(0,1fr); gap:12px}
+  .goal{grid-template-columns:100px minmax(0,1fr)}
+  .ring{width:100px; height:100px}
+  .detail{grid-template-columns:88px minmax(0,1fr)}
+  .big{height:88px; font-size:46px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+
+/* ===== v2: coquette, Quizlet-режимы, чат ===== */
+:root{--ribbon:#ff9fc0;--ribbon-hi:#ffc4d8;--ribbon-lo:#e8739c;--pearl:#fffaf3;--bad:#d93f5e;--bad-soft:#ffe3e8}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--ribbon:#e97aa3;--ribbon-hi:#f6a6c3;--ribbon-lo:#b8507a;--pearl:#f4e9ef;--bad:#ff8aa0;--bad-soft:#4b2634}
+}
+:root[data-theme="dark"]{--ribbon:#e97aa3;--ribbon-hi:#f6a6c3;--ribbon-lo:#b8507a;--pearl:#f4e9ef;--bad:#ff8aa0;--bad-soft:#4b2634}
+body{padding-bottom:calc(120px + env(safe-area-inset-bottom, 0px))}
+.lvbtn{background-image:none;padding:8px 16px;max-width:none}
+.navin{grid-template-columns:repeat(5,minmax(0,1fr));position:relative;overflow:visible;gap:2px}
+.tab{font-size:10.5px;padding:8px 0}
+.tab svg{width:22px;height:22px}
+.ribbon{position:absolute;left:22px;right:22px;top:-7px;height:10px;border-radius:6px;pointer-events:none;background:linear-gradient(var(--ribbon-hi),var(--ribbon) 55%,var(--ribbon-lo))}
+.ribbon::after{content:"";position:absolute;left:6px;right:6px;top:3px;height:4px;background:radial-gradient(circle,var(--pearl) 1.4px,transparent 1.8px) 0 0/10px 4px repeat-x}
+.bow{position:absolute;top:-25px;width:56px;height:35px;fill:var(--ribbon);stroke:var(--ribbon-lo);stroke-width:1.6;stroke-linejoin:round;pointer-events:none}
+.bow.c{left:calc(50% - 28px)}
+.bow.l,.bow.r{width:30px;height:19px;top:-15px}
+.bow.l{left:2px;transform:rotate(-14deg)}
+.bow.r{right:2px;transform:rotate(14deg)}
+.tip{display:grid;gap:2px;width:100%;text-align:left;cursor:pointer;border:2px dashed var(--pink);background:var(--pink-soft);color:var(--pink-ink);border-radius:20px;padding:10px 14px;font-family:inherit}
+.tip.static{cursor:default;width:auto}
+.tipe{font-weight:900;font-size:16px}
+.tipr{font-size:13px;font-weight:700;opacity:.8}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.seg.scrollx{flex-wrap:nowrap;overflow-x:auto;margin-top:0;padding-bottom:4px}
+.seg.scrollx .chip{flex:none}
+.chip b{font-weight:900;margin-left:4px;color:var(--muted)}
+.pill{flex:none;font-size:12px;font-weight:900;border-radius:999px;padding:3px 10px;background:var(--mint-soft);color:var(--mint-ink)}
+.acc{padding:0}
+.acc>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px;cursor:pointer;font-weight:900;font-size:17px}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:"";width:9px;height:9px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);flex:none;margin-left:4px}
+.acc[open]>summary::after{transform:rotate(-135deg)}
+.acc>summary span{flex:1;min-width:0}
+.gbody{padding:0 16px 16px;display:grid;gap:10px;font-weight:600}
+.gbody p{margin:0}
+.gbody table{width:100%;border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}
+.gbody th,.gbody td{border:1px solid var(--line);padding:6px 9px;text-align:left;white-space:nowrap}
+.gbody th{background:var(--surface-2);font-weight:900}
+.gbody .ex{background:var(--surface-2);border-radius:14px;padding:10px 12px;font-weight:700}
+.gbody .de{font-size:18px;font-weight:700;line-height:1.55}
+.tr>summary{cursor:pointer;font-weight:800;color:var(--pink-ink);margin-top:4px}
+.tr p{margin-top:6px;color:var(--muted)}
+.ps{font-size:26px;font-weight:900;color:var(--pink-ink)}
+.pd{margin:6px 0 12px;font-weight:700}
+.pw{display:flex;gap:8px;flex-wrap:wrap}
+.say small{color:var(--muted);font-weight:800;margin-left:4px}
+.round.sm{width:34px;height:34px;box-shadow:0 2px 0 var(--edge);display:inline-grid;vertical-align:middle;margin-left:6px}
+.round.sm svg{width:18px;height:18px}
+.round.on{background:var(--pink-soft);border-color:var(--pink)}
+.round.on svg{fill:var(--pink);stroke:var(--pink-edge)}
+.spk2{position:absolute;top:12px;right:12px;z-index:2;display:flex;gap:8px}
+.qcard{display:grid;gap:12px}
+.qtext{font-size:clamp(26px,7.5vw,34px);font-weight:900;line-height:1.25;overflow-wrap:anywhere}
+.opts{display:grid;gap:10px}
+.opt{font-weight:800;font-size:17px;text-align:left;border:2px solid var(--line);background:var(--surface);color:var(--fg);border-radius:18px;padding:13px 16px;cursor:pointer;box-shadow:0 3px 0 var(--edge);overflow-wrap:anywhere}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--mint-soft);border-color:var(--mint-edge);color:var(--mint-ink)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mt{min-height:64px;font-weight:800;font-size:16px;border:2px solid var(--line);background:var(--surface);color:var(--fg);border-radius:18px;padding:8px;cursor:pointer;box-shadow:0 3px 0 var(--edge);overflow-wrap:anywhere}
+.mt.sel{border-color:var(--pink);background:var(--pink-soft)}
+.mt.ok{background:var(--mint-soft);border-color:var(--mint);color:var(--mint-ink);opacity:.55;box-shadow:none}
+.mt.bad{background:var(--bad-soft);border-color:var(--bad);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.fb{display:grid;gap:2px;border-radius:18px;padding:12px 14px;font-weight:800}
+.fb b{font-size:22px}
+.fb.good{background:var(--mint-soft);color:var(--mint-ink)}
+.fb.bad{background:var(--bad-soft);color:var(--bad)}
+.empty{text-align:center;font-weight:700;color:var(--muted)}
+.chatlog{display:grid;gap:10px;max-height:min(52vh,460px);overflow-y:auto;align-content:start}
+.msg{display:flex;gap:6px;align-items:flex-end;max-width:92%}
+.msg.me{justify-self:end;flex-direction:row-reverse}
+.msg.cat{justify-self:start}
+.mb{border-radius:20px;padding:10px 14px;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4}
+.msg.me .mb{background:var(--pink);color:var(--on-pink);border-bottom-right-radius:6px}
+.msg.cat .mb{background:var(--surface-2);border-bottom-left-radius:6px}
+.chatform{display:flex;gap:10px}
+.chatform input{flex:1;min-width:0;border:2px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:12px 16px;font-size:16px;font-weight:700}
+.kit{filter:none}
+@media (max-width:400px){.tab{font-size:10px}.bow.l,.bow.r{display:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16.4" rx="5.4" ry="4.4"/><ellipse cx="5" cy="10.8" rx="2.3" ry="3"/><ellipse cx="9.2" cy="6.4" rx="2.3" ry="3"/><ellipse cx="14.8" cy="6.4" rx="2.3" ry="3"/><ellipse cx="19" cy="10.8" rx="2.3" ry="3"/></symbol>
+  <symbol id="bow" viewBox="0 0 64 40"><path d="M32 20C22 3 3 3 4 17c1 13 17 14 28 3z"/><path d="M32 20C42 3 61 3 60 17c-1 13-17 14-28 3z"/><path d="M30 22L19 38l9-4 4-10zM34 22l11 16-9-4-4-10z"/><ellipse cx="32" cy="20" rx="5.5" ry="6.5"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="top">
+    <h1 class="brand"><svg viewBox="0 0 24 24"><use href="#paw"/></svg>Мяулингво</h1>
+    <button class="lang lvbtn" id="lvBtn" data-act="lvl" aria-label="Мой уровень"></button>
+  </header>
+  <main>
+    <section class="view stack" id="view-home"></section>
+    <section class="view stack" id="view-cards" hidden></section>
+    <section class="view stack" id="view-coll" hidden></section>
+    <section class="view stack" id="view-chat" hidden></section>
+    <section class="view stack" id="view-cal" hidden></section>
+  </main>
+</div>
+
+<nav class="nav" aria-label="Разделы">
+  <div class="navin" role="tablist">
+    <div class="ribbon" aria-hidden="true"></div>
+    <svg class="bow c" viewBox="0 0 64 40" aria-hidden="true"><use href="#bow"/></svg>
+    <svg class="bow l" viewBox="0 0 64 40" aria-hidden="true"><use href="#bow"/></svg>
+    <svg class="bow r" viewBox="0 0 64 40" aria-hidden="true"><use href="#bow"/></svg>
+    <button class="tab" role="tab" data-act="tab" data-v="home" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Сегодня</button>
+    <button class="tab" role="tab" data-act="tab" data-v="cards" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="3"/><path d="M7 3.5h11A3 3 0 0 1 21 6.5v11"/></svg>Слова</button>
+    <button class="tab" role="tab" data-act="tab" data-v="coll" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Сборники</button>
+    <button class="tab" role="tab" data-act="tab" data-v="chat" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Мокко</button>
+    <button class="tab" role="tab" data-act="tab" data-v="cal" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>Календарь</button>
+  </div>
+</nav>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var plural=function(n,a,b,c){var m=n%100,k=n%10;return (m>10&&m<20)?c:k===1?a:(k>1&&k<5)?b:c};
+var shuffle=function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
+var INT=[0,1,3,7,16];
+var MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+var MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+/* ---------- словарь A1, A2 ---------- */
+var VOC={};
+VOC.A1=`Общее=Hallo|привет;Tschüss|пока;Guten Tag|добрый день;Danke|спасибо;Bitte|пожалуйста;Entschuldigung|извините;ja|да;nein|нет;gut|хорошо;schlecht|плохо;heute|сегодня;morgen|завтра;gestern|вчера;jetzt|сейчас;hier|здесь;dort|там;viel|много;wenig|мало;auch|тоже;aber|но
+Семья=die Familie|семья;die Mutter|мама;der Vater|папа;der Bruder|брат;die Schwester|сестра;das Kind|ребёнок;der Freund|друг;die Freundin|подруга;der Mann|мужчина, муж;die Frau|женщина, жена;der Sohn|сын;die Tochter|дочь
+Еда=das Brot|хлеб;das Wasser|вода;der Kaffee|кофе;der Tee|чай;die Milch|молоко;der Apfel|яблоко;der Käse|сыр;das Ei|яйцо;das Fleisch|мясо;der Fisch|рыба;der Kuchen|пирог, торт;die Suppe|суп;das Frühstück|завтрак;das Abendessen|ужин;der Hunger|голод;der Durst|жажда
+Дом=das Haus|дом;die Wohnung|квартира;das Zimmer|комната;die Küche|кухня;das Bad|ванная;der Tisch|стол;der Stuhl|стул;das Bett|кровать;die Tür|дверь;das Fenster|окно;der Schlüssel|ключ;die Lampe|лампа
+Город=die Stadt|город;die Straße|улица;der Bahnhof|вокзал;der Bus|автобус;das Auto|машина;die Schule|школа;das Geschäft|магазин;der Park|парк;das Restaurant|ресторан;die Post|почта;die Apotheke|аптека;das Krankenhaus|больница
+Глаголы=sein|быть;haben|иметь;machen|делать;gehen|идти;kommen|приходить;wohnen|жить;lernen|учить;sprechen|говорить;essen|есть;trinken|пить;kaufen|покупать;lesen|читать;schreiben|писать;sehen|видеть;hören|слышать;schlafen|спать;arbeiten|работать;spielen|играть;heißen|называться;fahren|ехать
+Прилагательные=groß|большой;klein|маленький;neu|новый;alt|старый;schön|красивый;schnell|быстрый;langsam|медленный;kalt|холодный;warm|тёплый;heiß|горячий;müde|уставший;glücklich|счастливый;teuer|дорогой;billig|дешёвый`;
+VOC.A2=`Работа и учёба=der Beruf|профессия;die Arbeit|работа;das Büro|офис;der Chef|начальник;der Kollege|коллега;die Firma|фирма;das Gehalt|зарплата;der Termin|встреча, назначенное время;die Besprechung|совещание;die Prüfung|экзамен;der Kurs|курс;die Aufgabe|задание
+Путешествия=die Reise|путешествие;der Urlaub|отпуск;der Koffer|чемодан;das Ticket|билет;der Flughafen|аэропорт;das Flugzeug|самолёт;der Zug|поезд;das Hotel|отель;die Karte|карта, открытка;der Ausweis|удостоверение;das Gepäck|багаж;die Grenze|граница
+Здоровье=die Gesundheit|здоровье;der Arzt|врач;die Ärztin|врач (ж.);der Kopf|голова;der Bauch|живот;der Rücken|спина;die Hand|рука (кисть);das Bein|нога;der Schmerz|боль;das Fieber|температура;die Erkältung|простуда;das Medikament|лекарство
+Время=der Montag|понедельник;der Dienstag|вторник;der Mittwoch|среда;der Donnerstag|четверг;der Freitag|пятница;der Samstag|суббота;der Sonntag|воскресенье;die Woche|неделя;der Monat|месяц;das Jahr|год;die Uhr|часы;die Zeit|время
+Одежда=die Kleidung|одежда;die Hose|брюки;das Hemd|рубашка;das Kleid|платье;der Schuh|ботинок;die Jacke|куртка;der Mantel|пальто;die Mütze|шапка
+Глаголы=anrufen|звонить;aufstehen|вставать;einkaufen|делать покупки;abfahren|отправляться;ankommen|прибывать;mitbringen|приносить с собой;besuchen|посещать;bezahlen|платить;brauchen|нуждаться;finden|находить;helfen|помогать;kochen|готовить;laufen|бегать, идти;öffnen|открывать;schließen|закрывать;treffen|встречать;vergessen|забывать;verstehen|понимать;warten|ждать;wissen|знать
+Разное=immer|всегда;oft|часто;manchmal|иногда;nie|никогда;vielleicht|может быть;wirklich|действительно;zusammen|вместе;allein|один;besonders|особенно;sofort|немедленно;schon|уже;noch|ещё;gern|охотно;leider|к сожалению;eigentlich|вообще-то`;
+/* ---------- словарь B1, B2 ---------- */
+VOC.B1=`Общество=die Gesellschaft|общество;die Regierung|правительство;das Gesetz|закон;die Wahl|выбор, выборы;die Meinung|мнение;das Ergebnis|результат;der Vorschlag|предложение;die Erfahrung|опыт;die Entscheidung|решение;die Verantwortung|ответственность;die Möglichkeit|возможность;der Unterschied|разница
+Карьера=die Bewerbung|заявка на работу;der Lebenslauf|резюме;das Vorstellungsgespräch|собеседование;der Arbeitgeber|работодатель;der Vertrag|договор;die Ausbildung|профессиональное обучение;das Studium|учёба в вузе;die Fähigkeit|способность;die Kenntnisse|знания;die Karriere|карьера;der Erfolg|успех;die Überstunden|сверхурочные
+Окружающая среда=die Umwelt|окружающая среда;das Klima|климат;der Müll|мусор;das Wetter|погода;die Energie|энергия;die Natur|природа;der Wald|лес;der Strom|электричество;das Tier|животное;die Gefahr|опасность
+Глаголы=erklären|объяснять;erzählen|рассказывать;erwarten|ожидать;vorschlagen|предлагать;entscheiden|решать;sich entschuldigen|извиняться;sich erinnern|вспоминать;sich bewerben|подавать заявку;sich vorstellen|представляться;verbessern|улучшать;verändern|менять;vermeiden|избегать;vergleichen|сравнивать;behaupten|утверждать;bedeuten|значить;beschreiben|описывать;diskutieren|обсуждать;unterstützen|поддерживать;überzeugen|убеждать;verlieren|терять
+Связки=obwohl|хотя;trotzdem|всё же;deshalb|поэтому;außerdem|кроме того;jedoch|однако;während|в то время как;bevor|прежде чем;nachdem|после того как;falls|в случае, если;sowohl … als auch|как … так и;entweder … oder|либо … либо;weder … noch|ни … ни
+Оценки=zufrieden|довольный;enttäuscht|разочарованный;überrascht|удивлённый;stolz|гордый;eifersüchtig|ревнивый;gefährlich|опасный;wichtig|важный;möglich|возможный;nützlich|полезный;schwierig|трудный;ehrlich|честный;freundlich|дружелюбный`;
+VOC.B2=`Абстрактное=die Voraussetzung|предпосылка;die Auswirkung|последствие, влияние;der Zusammenhang|взаимосвязь;die Herausforderung|вызов;die Entwicklung|развитие;die Tendenz|тенденция;der Grundsatz|принцип;die Bedingung|условие;die Absicht|намерение;das Verhältnis|отношение;der Anspruch|требование;die Einschränkung|ограничение
+Медиа и технологии=die Nachricht|новость;die Quelle|источник;die Berichterstattung|освещение в СМИ;die Zeitung|газета;die Datenbank|база данных;der Zugang|доступ;die Anwendung|приложение, применение;der Datenschutz|защита данных;die künstliche Intelligenz|искусственный интеллект;die Plattform|платформа
+Экономика=die Wirtschaft|экономика;der Markt|рынок;der Gewinn|прибыль;der Verlust|убыток;die Steuer|налог;die Nachfrage|спрос;das Angebot|предложение;die Konkurrenz|конкуренция;der Verbraucher|потребитель
+Глаголы=beeinflussen|влиять;betonen|подчёркивать;bewältigen|справляться;bezweifeln|сомневаться;einschätzen|оценивать;erreichen|достигать;festlegen|устанавливать;hinweisen|указывать;sich auswirken|сказываться;sich beschweren|жаловаться;sich durchsetzen|добиться своего;verhandeln|вести переговоры;verzichten|отказываться;widersprechen|возражать;zustimmen|соглашаться;ablehnen|отклонять;anstreben|стремиться;beitragen|вносить вклад
+Прилагательные и наречия=erheblich|значительный;zuverlässig|надёжный;anspruchsvoll|требовательный, сложный;eindeutig|однозначный;fortgeschritten|продвинутый;nachhaltig|устойчивый;umstritten|спорный;vorübergehend|временный;ausreichend|достаточный;selbstverständlich|само собой разумеется;bereits|уже;allerdings|правда, однако;beziehungsweise|или, соответственно`;
+/* ---------- тест уровня и подсказки ---------- */
+var LV=['A1','A2','B1','B2'];
+var LVN={A1:'Начинающий',A2:'Элементарный',B1:'Средний',B2:'Выше среднего'};
+var TEST=[
+ {l:'A1',q:'Ich ___ Anna.',o:['bin','bist','ist','sind'],a:0},
+ {l:'A1',q:'Das ist ___ Tisch.',o:['ein','eine','einen','einem'],a:0},
+ {l:'A1',q:'Wie heißt du? – Ich ___ Max.',o:['heiße','heißt','heißen','heiß'],a:0},
+ {l:'A1',q:'Wir ___ gern Kaffee.',o:['trinkt','trinken','trinke','trinkst'],a:1},
+ {l:'A2',q:'Gestern ___ ich ins Kino gegangen.',o:['bin','habe','war','wurde'],a:0},
+ {l:'A2',q:'Ich gebe ___ Mann das Buch.',o:['dem','den','der','des'],a:0},
+ {l:'A2',q:'Ich muss morgen früh ___.',o:['aufstehen','aufzustehen','stehe auf','aufgestanden'],a:0},
+ {l:'A2',q:'Der Zug ist ___ als der Bus.',o:['schneller','schnell','am schnellsten','schnellere'],a:0},
+ {l:'B1',q:'Ich weiß nicht, ___ er heute kommt.',o:['ob','wenn','dass','als'],a:0},
+ {l:'B1',q:'Das Buch, ___ ich gelesen habe, war spannend.',o:['das','der','dem','dessen'],a:0},
+ {l:'B1',q:'Wenn ich mehr Zeit ___, würde ich reisen.',o:['hätte','habe','hatte','haben'],a:0},
+ {l:'B1',q:'Er freut sich ___ das Geschenk.',o:['über','auf','an','für'],a:0},
+ {l:'B2',q:'Der Brief ___ gestern geschrieben.',o:['wurde','wird','war','hat'],a:0},
+ {l:'B2',q:'Er tut so, ___ er alles wüsste.',o:['als ob','ob','dass','wenn'],a:0},
+ {l:'B2',q:'___ des schlechten Wetters gingen wir spazieren.',o:['Trotz','Wegen','Während','Statt'],a:0},
+ {l:'B2',q:'Er arbeitet hart, ___ sein Ziel zu erreichen.',o:['um','damit','dass','weil'],a:0}
+];
+var TIPS=[
+ {e:'Little by little, one travels far.',r:'Шаг за шагом далеко уйдёшь.'},
+ {e:'Mistakes mean you are trying.',r:'Ошибки значат, что ты пробуешь.'},
+ {e:'One card a day keeps the fog away.',r:'Одна карточка в день разгоняет туман.'},
+ {e:'You are doing better than you think.',r:'У тебя получается лучше, чем ты думаешь.'},
+ {e:'Five minutes still count.',r:'Даже пять минут считаются.'},
+ {e:'Today’s effort is tomorrow’s fluency.',r:'Сегодняшние усилия станут завтрашней беглостью.'},
+ {e:'Say it out loud, it sticks better.',r:'Скажи вслух, так лучше запоминается.'},
+ {e:'Übung macht den Meister.',r:'Практика делает мастера.'},
+ {e:'Aller Anfang ist schwer.',r:'Лиха беда начало.'},
+ {e:'Steter Tropfen höhlt den Stein.',r:'Вода камень точит.'},
+ {e:'Du schaffst das!',r:'У тебя всё получится!'},
+ {e:'Fehler sind erlaubt.',r:'Ошибаться можно.'},
+ {e:'Schritt für Schritt.',r:'Шаг за шагом.'},
+ {e:'Heute ein Wort, morgen ein Satz.',r:'Сегодня слово, завтра предложение.'},
+ {e:'Gut gemacht!',r:'Отлично сделано!'},
+ {e:'Kleine Schritte, große Wirkung.',r:'Маленькие шаги, большой эффект.'}
+];
+/* ---------- грамматика ---------- */
+var GRAM=[
+{t:'Род и артикли',l:'A1',h:`<p>У каждого существительного в немецком есть род. Его нужно учить вместе со словом: <b>der Tisch</b>, а не просто «Tisch».</p>
+<table><tr><th></th><th>определённый</th><th>неопределённый</th></tr><tr><td>муж. (m)</td><td>der Hund</td><td>ein Hund</td></tr><tr><td>жен. (f)</td><td>die Katze</td><td>eine Katze</td></tr><tr><td>ср. (n)</td><td>das Haus</td><td>ein Haus</td></tr><tr><td>мн. число</td><td>die Hunde</td><td>—</td></tr></table>
+<p>Все существительные пишутся с большой буквы. Подсказки: слова на <i>-ung, -heit, -keit</i> почти всегда женского рода (die Wohnung), на <i>-chen</i> и <i>-lein</i> среднего (das Mädchen).</p>`},
+{t:'Спряжение глаголов',l:'A1',h:`<p>В настоящем времени у глагола берут основу и добавляют окончание.</p>
+<table><tr><th></th><th>machen</th><th>sein</th><th>haben</th></tr><tr><td>ich</td><td>mache</td><td>bin</td><td>habe</td></tr><tr><td>du</td><td>machst</td><td>bist</td><td>hast</td></tr><tr><td>er/sie/es</td><td>macht</td><td>ist</td><td>hat</td></tr><tr><td>wir</td><td>machen</td><td>sind</td><td>haben</td></tr><tr><td>ihr</td><td>macht</td><td>seid</td><td>habt</td></tr><tr><td>sie/Sie</td><td>machen</td><td>sind</td><td>haben</td></tr></table>
+<p>Некоторые глаголы меняют гласную в формах du и er: <i>ich esse, du isst, er isst</i>; <i>ich fahre, du fährst</i>; <i>ich lese, du liest</i>.</p>`},
+{t:'Порядок слов',l:'A1',h:`<p>В обычном предложении глагол всегда на <b>втором месте</b>:</p>
+<p class="ex">Ich <b>trinke</b> Kaffee.<br>Heute <b>trinke</b> ich Tee.<br>Morgen <b>gehe</b> ich ins Kino.</p>
+<p>В вопросе без вопросительного слова глагол стоит первым: <i>Trinkst du Kaffee?</i> С вопросительным словом он снова второй: <i>Was trinkst du?</i></p>
+<p>Если есть второй глагол, он уходит в конец: <i>Ich <b>will</b> heute Kaffee <b>trinken</b>.</i></p>`},
+{t:'Отрицание: nicht и kein',l:'A1',h:`<p><b>kein</b> отрицает существительное с неопределённым артиклем или без артикля: <i>Ich habe kein Auto.</i> Оно меняется как ein: kein, keine, kein, keine (мн.).</p>
+<p><b>nicht</b> отрицает всё остальное: глагол, прилагательное, наречие. <i>Ich arbeite nicht. Das ist nicht teuer.</i></p>
+<p>С определённым артиклем тоже nicht: <i>Ich kaufe das Auto nicht.</i></p>`},
+{t:'Падежи',l:'A2',h:`<p>Падеж показывает роль слова в предложении, его выдаёт артикль.</p>
+<table><tr><th></th><th>m</th><th>f</th><th>n</th><th>мн.</th></tr><tr><td>Nominativ (кто?)</td><td>der</td><td>die</td><td>das</td><td>die</td></tr><tr><td>Akkusativ (кого?)</td><td>den</td><td>die</td><td>das</td><td>die</td></tr><tr><td>Dativ (кому?)</td><td>dem</td><td>der</td><td>dem</td><td>den(+n)</td></tr><tr><td>Genitiv (чей?)</td><td>des(+s)</td><td>der</td><td>des(+s)</td><td>der</td></tr></table>
+<p class="ex">Ich sehe <b>den</b> Hund. (Akk.)<br>Ich gebe <b>dem</b> Hund Wasser. (Dat.)<br>Das ist das Haus <b>des</b> Mannes. (Gen.)</p>
+<p>Менять форму в Akkusativ может только мужской род. Предлоги тоже требуют падеж: <i>mit</i> всегда Dativ, <i>für</i> всегда Akkusativ.</p>`},
+{t:'Модальные глаголы',l:'A2',h:`<p>können (мочь), müssen (быть должным), wollen (хотеть), dürfen (иметь право), sollen (следует), mögen (нравиться).</p>
+<table><tr><th></th><th>können</th><th>müssen</th><th>wollen</th></tr><tr><td>ich</td><td>kann</td><td>muss</td><td>will</td></tr><tr><td>du</td><td>kannst</td><td>musst</td><td>willst</td></tr><tr><td>er/sie/es</td><td>kann</td><td>muss</td><td>will</td></tr><tr><td>wir/sie</td><td>können</td><td>müssen</td><td>wollen</td></tr></table>
+<p class="ex">Ich <b>kann</b> Deutsch <b>sprechen</b>.<br>Wir <b>müssen</b> heute <b>arbeiten</b>.</p>
+<p>Смысловой глагол стоит в конце предложения в инфинитиве.</p>`},
+{t:'Отделяемые приставки',l:'A2',h:`<p>У глаголов вроде <i>aufstehen, anrufen, einkaufen, mitkommen</i> приставка отделяется и уходит в конец предложения.</p>
+<p class="ex">Ich <b>stehe</b> um sieben <b>auf</b>.<br>Er <b>ruft</b> mich heute <b>an</b>.<br>Wir <b>kaufen</b> am Samstag <b>ein</b>.</p>
+<p>С модальным глаголом глагол остаётся целым: <i>Ich muss früh aufstehen.</i></p>`},
+{t:'Perfekt: прошедшее время',l:'A2',h:`<p>В разговоре прошлое чаще всего строят из haben или sein и причастия II в конце.</p>
+<p class="ex">Ich <b>habe</b> Kaffee <b>getrunken</b>.<br>Wir <b>sind</b> nach Berlin <b>gefahren</b>.</p>
+<p>Причастие: ge- + основа + -t (<i>gemacht</i>) или ge- + основа + -en (<i>getrunken</i>). У отделяемых приставок ge- ставится внутрь: <i>aufgestanden</i>.</p>
+<p>С <b>sein</b> употребляются глаголы движения и изменения состояния: gehen, fahren, kommen, bleiben, werden, aufstehen.</p>`},
+{t:'Придаточные предложения',l:'B1',h:`<p>После weil, dass, wenn, ob, obwohl, als глагол уходит в самый конец.</p>
+<p class="ex">Ich bleibe zu Hause, <b>weil</b> ich krank <b>bin</b>.<br>Ich weiß, <b>dass</b> du heute <b>kommst</b>.<br>Wenn es regnet, <b>bleiben</b> wir hier.</p>
+<p>Если придаточное идёт первым, то в главной глагол встаёт сразу после запятой (последний пример).</p>
+<p>Относительное придаточное: <i>Das Buch, <b>das</b> ich lese, ist gut.</i> Слово das согласуется с родом слова «Buch».</p>`},
+{t:'Konjunktiv II: вежливость и мечты',l:'B1',h:`<p>Эта форма нужна для вежливых просьб и нереальных условий.</p>
+<table><tr><th></th><th>haben</th><th>sein</th><th>werden</th></tr><tr><td>ich</td><td>hätte</td><td>wäre</td><td>würde</td></tr><tr><td>du</td><td>hättest</td><td>wärst</td><td>würdest</td></tr><tr><td>wir</td><td>hätten</td><td>wären</td><td>würden</td></tr></table>
+<p class="ex">Ich <b>hätte</b> gern einen Kaffee.<br>Wenn ich Zeit <b>hätte</b>, <b>würde</b> ich reisen.<br>Das <b>wäre</b> schön.</p>`},
+{t:'Пассив',l:'B2',h:`<p>Пассив показывает, что делают с предметом, а не кто делает. Формула: <b>werden</b> + причастие II.</p>
+<p class="ex">Das Haus <b>wird</b> gebaut.<br>Der Brief <b>wurde</b> gestern <b>geschrieben</b>.<br>Das Auto <b>ist repariert worden</b>.</p>
+<p>Исполнителя можно добавить с <i>von</i> + Dativ: <i>Das Buch wurde von einem Freund geschrieben.</i></p>`}
+];
+/* ---------- произношение, тексты, алфавит ---------- */
+var PRON=[
+{s:'ch после a, o, u, au',d:'Глубокое «х» в горле, как в русском «ах», но мягче и с шумом воздуха.',w:[['Buch','бух'],['Nacht','нахт'],['auch','аух']]},
+{s:'ch после e, i, ä, ö, ü',d:'Тихое шипящее «хь», кончик языка за нижними зубами. Не «ш» и не «к».',w:[['ich','ихь'],['Milch','мильхь'],['Küche','кюхье']]},
+{s:'ü',d:'Скажи «и» и округли губы, как для «у». Язык остаётся впереди.',w:[['für','фюр'],['Tür','тюр'],['müde','мюде']]},
+{s:'ö',d:'Скажи «э» и округли губы, как для «о».',w:[['schön','шён'],['Öl','ёль'],['können','кёнэн']]},
+{s:'ä',d:'Почти как «э», рот открыт шире, чем для обычного «е».',w:[['Käse','кэзе'],['Mädchen','мэтхен'],['spät','шпэт']]},
+{s:'ei, eu, äu',d:'ei читается как «ай», eu и äu как «ой». Это не «и» и не «ю».',w:[['nein','найн'],['neu','ной'],['Bäume','бойме']]},
+{s:'ie',d:'Долгое «и». Буква e не читается, она показывает длину гласной.',w:[['Liebe','либе'],['Brief','бриф'],['sieben','зибэн']]},
+{s:'sch, sp, st',d:'sch читается «ш». В начале слова sp и st звучат как «шп» и «шт».',w:[['Schule','шуле'],['Sport','шпорт'],['Stein','штайн']]},
+{s:'z и w, v',d:'z это «ц». w это «в», а v обычно «ф» (но в иностранных словах «в»).',w:[['Zeit','цайт'],['Wasser','вассер'],['Vater','фатер']]},
+{s:'r',d:'Мягкое «р» в горле, как будто слегка полощешь горло. В конце слова почти превращается в «а».',w:[['rot','рот'],['Bruder','брудер'],['Uhr','уа']]},
+{s:'ß и ss',d:'Оба читаются как «с». ß пишется после долгой гласной, ss после краткой.',w:[['Straße','штрасе'],['Fuß','фус'],['Wasser','вассер']]},
+{s:'Оглушение на конце',d:'b, d, g в конце слога звучат как «п», «т», «к».',w:[['Hund','хунт'],['Tag','так'],['Abend','абэнт']]}
+];
+var TEXTS=[
+{t:'Kennenlernen',l:'A1',de:'Hallo! Ich heiße Anna. Ich komme aus Russland und wohne jetzt in Berlin. Ich bin 25 Jahre alt. Ich lerne Deutsch, weil ich hier arbeite. Meine Katze heißt Mokka.',ru:'Привет! Меня зовут Анна. Я родом из России и сейчас живу в Берлине. Мне 25 лет. Я учу немецкий, потому что работаю здесь. Мою кошку зовут Мокка.'},
+{t:'Im Café',l:'A1',de:'Guten Tag! Ich möchte einen Kaffee und ein Stück Kuchen, bitte. Der Kuchen ist sehr lecker. Was kostet das? Das macht sieben Euro. Danke und einen schönen Tag!',ru:'Добрый день! Я хочу кофе и кусочек пирога, пожалуйста. Пирог очень вкусный. Сколько это стоит? С вас семь евро. Спасибо и хорошего дня!'},
+{t:'Meine Familie',l:'A1',de:'Ich habe eine kleine Familie. Mein Vater arbeitet im Büro, und meine Mutter ist Lehrerin. Ich habe einen Bruder und eine Schwester. Am Sonntag essen wir alle zusammen.',ru:'У меня небольшая семья. Мой отец работает в офисе, а мама учительница. У меня есть брат и сестра. В воскресенье мы все вместе обедаем.'},
+{t:'Das Wetter',l:'A2',de:'Heute ist das Wetter schlecht. Es regnet den ganzen Tag, und es ist kalt. Gestern war es noch sonnig, und wir sind im Park spazieren gegangen. Morgen soll es wieder besser werden.',ru:'Сегодня плохая погода. Весь день идёт дождь, и холодно. Вчера было ещё солнечно, и мы гуляли в парке. Завтра обещают, что станет лучше.'},
+{t:'Am Bahnhof',l:'A2',de:'Entschuldigung, wann fährt der nächste Zug nach München? Um halb vier, von Gleis fünf. Brauche ich eine Reservierung? Nein, aber Sie müssen eine Fahrkarte kaufen. Dort drüben ist der Automat.',ru:'Извините, когда отправляется следующий поезд до Мюнхена? В половине четвёртого, с пятого пути. Нужна ли мне бронь? Нет, но нужно купить билет. Автомат вон там.'},
+{t:'Mein Tag',l:'A2',de:'Ich stehe jeden Tag um sieben Uhr auf. Zuerst dusche ich und frühstücke. Dann fahre ich mit dem Bus zur Arbeit. Abends koche ich gern und lese ein Buch. Um elf gehe ich ins Bett.',ru:'Я встаю каждый день в семь часов. Сначала принимаю душ и завтракаю. Потом еду на автобусе на работу. Вечером я люблю готовить и читать книгу. В одиннадцать ложусь спать.'},
+{t:'Die Wohnungssuche',l:'B1',de:'Seit zwei Monaten suche ich eine neue Wohnung, aber die Mieten sind sehr hoch. Wenn ich mehr Geld hätte, würde ich in der Stadtmitte wohnen. Obwohl ich schon viele Anzeigen gelesen habe, habe ich noch nichts Passendes gefunden.',ru:'Уже два месяца я ищу новую квартиру, но аренда очень дорогая. Если бы у меня было больше денег, я бы жил в центре. Хотя я прочитал много объявлений, я ещё не нашёл ничего подходящего.'},
+{t:'Umwelt und Alltag',l:'B2',de:'Immer mehr Menschen versuchen, nachhaltiger zu leben. Sie vermeiden Plastik, fahren mit dem Rad und kaufen regionale Produkte. Trotzdem bleibt umstritten, wie viel der Einzelne wirklich bewirken kann, solange die Politik keine klaren Regeln festlegt.',ru:'Всё больше людей пытаются жить экологичнее. Они избегают пластика, ездят на велосипеде и покупают местные продукты. Тем не менее остаётся спорным, сколько один человек действительно может изменить, пока политика не устанавливает чётких правил.'}
+];
+var ALPHA=(function(){
+  var N=['а','бэ','цэ','дэ','э','эф','гэ','ха','и','йот','ка','эль','эм','эн','о','пэ','ку','эр','эс','тэ','у','фау','вэ','икс','ипсилон','цэт'],out=[],i;
+  for(i=0;i<26;i++){var L=String.fromCharCode(65+i);out.push({c:L,show:L+L.toLowerCase(),ru:N[i],note:''})}
+  out.push({c:'Ä',show:'Ää',ru:'э',note:'Как «э», но рот открыт шире.'});
+  out.push({c:'Ö',show:'Öö',ru:'ё',note:'Губы как для «о», язык как для «э».'});
+  out.push({c:'Ü',show:'Üü',ru:'ю',note:'Губы как для «у», язык как для «и».'});
+  out.push({c:'ß',show:'ß',ru:'эсцэт',note:'Читается как долгое «с», пишется вместо ss.'});
+  return out;
+})();
+
+/* ---------- даты ---------- */
+var pad=function(n){return String(n).padStart(2,'0')};
+var fmt=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+var today=function(){return fmt(new Date())};
+var parseD=function(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])};
+var addDays=function(s,n){var d=parseD(s);d.setDate(d.getDate()+n);return fmt(d)};
+var diffDays=function(a,b){return Math.round((parseD(b)-parseD(a))/864e5)};
+
+/* ---------- слова ---------- */
+var WORDS=[];
+LV.forEach(function(L){VOC[L].split('\n').forEach(function(line){
+  var i=line.indexOf('='),topic=line.slice(0,i);
+  line.slice(i+1).split(';').forEach(function(p){var x=p.split('|');WORDS.push({id:'w'+WORDS.length,f:x[0],b:x[1],lv:L,t:topic})});
+})});
+
+/* ---------- состояние ---------- */
+var KEY='myaulingvo.v2';
+function blank(){return {lv:'',goal:10,days:{},cards:{},custom:[],fav:{},letters:{},upd:0}}
+function norm(o){
+  var s=Object.assign(blank(),o||{});
+  if(!Array.isArray(s.custom))s.custom=(s.custom&&s.custom.de)||[];
+  if(s.letters&&s.letters.de)s.letters=s.letters.de;
+  if(typeof s.letters!=='object'||!s.letters)s.letters={};
+  return s;
+}
+var S=blank();
+try{
+  var raw=localStorage.getItem(KEY);
+  if(raw)S=norm(JSON.parse(raw));
+  else{var old=localStorage.getItem('myaulingvo.v1');if(old){var o1=JSON.parse(old);S=norm({days:o1.days,goal:o1.goal,letters:o1.letters})}}
+}catch(e){}
+var ref=null,saveT=0;
+function save(){
+  S.upd=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  clearTimeout(saveT);saveT=setTimeout(pushRemote,800);
+}
+function pushRemote(){
+  if(!ref)return;
+  try{var p=ref.set({json:JSON.stringify(S),upd:S.upd});if(p&&p.catch)p.catch(function(){})}catch(e){}
+}
+function initRemote(){
+  try{
+    if(!window.claude||!window.claude.use)return;
+    Promise.all([window.claude.use('user'),window.claude.use('db')]).then(function(r){
+      var user=r[0],db=r[1];
+      if(!user||!db)return;
+      return Promise.resolve(user.id()).then(function(id){
+        if(!id)return;
+        var doc=db.doc('data/users/'+id+'/state');
+        return doc.get().then(function(snap){
+          if(snap.exists){
+            var d=snap.data();
+            if(d&&d.json&&d.upd>S.upd){
+              S=norm(JSON.parse(d.json));
+              try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+              ref=doc;R=null;renderAll();return;
+            }
+          }
+          ref=doc;
+          if(S.upd>0)pushRemote();
+        });
+      });
+    }).catch(function(){});
+  }catch(e){}
+}
+
+/* ---------- пулы слов ---------- */
+function allWords(){
+  return S.custom.map(function(c){return {id:c.id,f:c.f,b:c.b,lv:'my',t:'Мои слова',custom:1}}).concat(WORDS);
+}
+function curIdx(){return Math.max(0,LV.indexOf(S.lv||'A1'))}
+function poolNew(){
+  var un=allWords().filter(function(w){return !S.cards[w.id]}),ci=curIdx();
+  var up=un.filter(function(w){return w.lv==='my'||LV.indexOf(w.lv)>=ci});
+  var low=un.filter(function(w){return w.lv!=='my'&&LV.indexOf(w.lv)<ci});
+  return up.concat(low);
+}
+function poolDue(){
+  var t=today();
+  return allWords().filter(function(w){return S.cards[w.id]&&S.cards[w.id].d<=t}).sort(function(a,b){return S.cards[a.id].d<S.cards[b.id].d?-1:1});
+}
+function poolFav(){return allWords().filter(function(w){return S.fav[w.id]})}
+function poolMine(){return allWords().filter(function(w){return w.custom})}
+function poolWeak(){
+  return allWords().filter(function(w){return S.cards[w.id]}).sort(function(a,b){return S.cards[a.id].b-S.cards[b.id].b});
+}
+function getPool(src){
+  var p;
+  if(src==='due')p=poolDue();
+  else if(src==='fav')p=poolFav();
+  else if(src==='mine')p=poolMine();
+  else{p=poolNew();if(!p.length)p=poolWeak()}
+  return p;
+}
+function learnedCount(){return allWords().filter(function(w){return S.cards[w.id]&&S.cards[w.id].b>=3}).length}
+function seenCount(){return allWords().filter(function(w){return S.cards[w.id]}).length}
+function grade(id,ok){
+  var t=today(),s=S.cards[id]||{b:0,d:t,n:0};
+  if(ok){s.b=Math.min(4,s.b+1);s.d=addDays(t,INT[s.b]);s.n=(s.n||0)+1;S.days[t]=(S.days[t]||0)+1}
+  else{s.b=0;s.d=t}
+  S.cards[id]=s;save();
+}
+function streak(){
+  var t=today(),n=0;
+  if(!(S.days[t]>0))t=addDays(t,-1);
+  while(S.days[t]>0){n++;t=addDays(t,-1)}
+  return n;
+}
+function bestStreak(){
+  var ks=Object.keys(S.days).filter(function(k){return S.days[k]>0}).sort(),b=0,c=0,prev=null;
+  ks.forEach(function(k){c=(prev&&diffDays(prev,k)===1)?c+1:1;if(c>b)b=c;prev=k});
+  return b;
+}
+
+/* ---------- кошка ---------- */
+function catSVG(mood,kit){
+  var eyes,mouth,extra='';
+  if(mood==='happy'){
+    eyes='<path d="M62 97Q74 80 86 97M114 97Q126 80 138 97" fill="none" stroke="#2b2340" stroke-width="4.2" stroke-linecap="round"/>';
+    mouth='<path d="M91 114Q100 128 109 114Z" fill="#ff7a9c" stroke="#2b2340" stroke-width="2.4" stroke-linejoin="round"/>';
+    extra='<path d="M18 38l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--sun)"/><path d="M176 52l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="var(--sun)"/>';
+  }else if(mood==='sleepy'){
+    eyes='<path d="M62 91Q74 102 86 91M114 91Q126 102 138 91" fill="none" stroke="#2b2340" stroke-width="4" stroke-linecap="round"/>';
+    mouth='<path d="M100 110v4M100 114Q94 120 88 115M100 114Q106 120 112 115" fill="none" stroke="#2b2340" stroke-width="2.4" stroke-linecap="round"/>';
+    extra='<text x="152" y="44" font-size="22" font-weight="900" fill="var(--muted)" font-family="Nunito,sans-serif">z</text><text x="168" y="26" font-size="16" font-weight="900" fill="var(--muted)" font-family="Nunito,sans-serif">z</text>';
+  }else{
+    eyes='<g class="eyes"><ellipse cx="74" cy="92" rx="12.5" ry="14" fill="var(--eye)"/><ellipse cx="126" cy="92" rx="12.5" ry="14" fill="var(--eye)"/><ellipse cx="74" cy="93" rx="6.6" ry="9.4" fill="#2b2340"/><ellipse cx="126" cy="93" rx="6.6" ry="9.4" fill="#2b2340"/><circle cx="70.5" cy="87" r="3.8" fill="#fff"/><circle cx="122.5" cy="87" r="3.8" fill="#fff"/><circle cx="77.5" cy="98" r="1.9" fill="#fff"/><circle cx="129.5" cy="98" r="1.9" fill="#fff"/></g>';
+    mouth='<path d="M100 110v4M100 114Q93 121 86 115M100 114Q107 121 114 115" fill="none" stroke="#2b2340" stroke-width="2.4" stroke-linecap="round"/>';
+  }
+  return '<svg class="cat" viewBox="0 0 200 200" role="img" aria-label="'+(kit?'Коричневый британский котёнок':'Британская кошка')+'"'+(kit?' style="--fur:#a9754c;--fur-dark:#7b5233;--fur-light:#dcb994;--eye:#e08a2a;--pink-ear:#efb0a0;--whisk:#8a6648;--pink:#8fd8c2"':'')+'>'+
+  '<path class="tail" d="M146 170Q190 162 183 126Q181 114 171 120" fill="none" stroke="var(--fur-dark)" stroke-width="14" stroke-linecap="round"/>'+
+  '<path d="M52 178Q48 130 100 126Q152 130 148 178Q148 194 128 194L72 194Q52 194 52 178Z" fill="var(--fur)"/>'+
+  '<ellipse cx="100" cy="168" rx="26" ry="22" fill="var(--fur-light)"/>'+
+  '<ellipse cx="80" cy="191" rx="15" ry="9" fill="var(--fur-light)"/><ellipse cx="120" cy="191" rx="15" ry="9" fill="var(--fur-light)"/>'+
+  '<path d="M76 187v6M84 187v6M116 187v6M124 187v6" stroke="var(--fur-dark)" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>'+
+  '<path d="M44 72Q38 28 58 30Q74 34 86 50Z" fill="var(--fur)" stroke="var(--fur)" stroke-width="8" stroke-linejoin="round"/>'+
+  '<path d="M156 72Q162 28 142 30Q126 34 114 50Z" fill="var(--fur)" stroke="var(--fur)" stroke-width="8" stroke-linejoin="round"/>'+
+  '<path d="M52 60Q50 42 60 42Q68 45 74 52Z" fill="var(--pink-ear)"/><path d="M148 60Q150 42 140 42Q132 45 126 52Z" fill="var(--pink-ear)"/>'+
+  '<ellipse cx="100" cy="94" rx="66" ry="54" fill="var(--fur)"/><circle cx="60" cy="108" r="26" fill="var(--fur)"/><circle cx="140" cy="108" r="26" fill="var(--fur)"/>'+
+  '<ellipse cx="100" cy="112" rx="24" ry="16" fill="var(--fur-light)"/>'+
+  '<path d="M66 140Q100 158 134 140" fill="none" stroke="var(--pink)" stroke-width="9" stroke-linecap="round"/><circle cx="100" cy="153" r="7" fill="var(--sun)"/><path d="M96 153h8" stroke="#c9922f" stroke-width="1.6" stroke-linecap="round"/>'+
+  eyes+
+  '<path d="M94 102Q100 99 106 102Q104 109 100 110Q96 109 94 102Z" fill="#ff8fae"/>'+
+  mouth+
+  '<ellipse cx="50" cy="113" rx="9" ry="5.5" fill="var(--blush)" opacity=".7"/><ellipse cx="150" cy="113" rx="9" ry="5.5" fill="var(--blush)" opacity=".7"/>'+
+  '<path d="M42 104L16 98M42 111L14 112M44 118L20 126M158 104L184 98M158 111L186 112M156 118L180 126" stroke="var(--whisk)" stroke-width="2" stroke-linecap="round" fill="none" opacity=".75"/>'+
+  extra+'</svg>';
+}
+
+
+/* ---------- озвучка ---------- */
+function canSpeak(){return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'}
+function speak(t){
+  try{var u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+}
+var SPK='<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+var STAR='<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/></svg>';
+
+/* ---------- вкладки ---------- */
+var view='home',VIEWS=['home','cards','coll','chat','cal'];
+function go(v){
+  view=v;
+  VIEWS.forEach(function(n){$('#view-'+n).hidden=(n!==v)});
+  document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.v===v?'true':'false')});
+  renderView();
+  window.scrollTo(0,0);
+}
+function renderView(){
+  if(view==='home')renderHome();
+  else if(view==='cards')renderCards();
+  else if(view==='coll')renderColl();
+  else if(view==='chat')renderChat();
+  else renderCal();
+}
+function renderAll(){renderLvBtn();renderView()}
+function renderLvBtn(){$('#lvBtn').textContent=S.lv?('Уровень '+S.lv):'Выбрать уровень'}
+
+/* ---------- сегодня ---------- */
+var tipN=Math.floor(Date.now()/864e5);
+var T=null;
+function renderHome(){
+  if(T){renderTest();return}
+  var r=S.days[today()]||0,g=S.goal,p=Math.min(1,r/g),C=2*Math.PI*44;
+  var due=poolDue().length,st=streak(),hr=new Date().getHours();
+  var mood=r>=g?'happy':(hr>=22||hr<6)?'sleepy':'idle';
+  var msg;
+  if(mood==='sleepy'&&r<g)msg='Мур… уже поздно. Одно слово, и спать.';
+  else if(r===0)msg='Мяу! Начнём? Хватит и пары слов.';
+  else if(r<g)msg='Отлично! До цели осталось '+(g-r)+'.';
+  else msg='Цель выполнена! Можно мурлыкать.';
+  var tip=TIPS[tipN%TIPS.length];
+  $('#view-home').innerHTML=
+    '<div class="hero"><div class="cat-wrap">'+catSVG(mood)+'</div><div class="bubble">'+esc(msg)+'</div></div>'+
+    '<button class="tip" data-act="tip" aria-label="Другая подсказка"><span class="tipe" lang="'+(tipN%TIPS.length>=7?'de':'en')+'">'+esc(tip.e)+'</span><span class="tipr">'+esc(tip.r)+'</span></button>'+
+    '<div class="card goal"><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--surface-2)" stroke-width="12"/><circle cx="50" cy="50" r="44" fill="none" stroke="var(--pink)" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C.toFixed(2)+'" stroke-dashoffset="'+(C*(1-p)).toFixed(2)+'"/></svg><div class="num"><span>'+r+'/'+g+'</span><small>сегодня</small></div></div>'+
+    '<dl class="facts"><div><dt>Серия</dt><dd>'+st+' '+plural(st,'день','дня','дней')+'</dd></div><div><dt>Выучено слов</dt><dd>'+learnedCount()+'</dd></div><div><dt>Ждут повтора</dt><dd>'+due+'</dd></div></dl></div>'+
+    '<button class="btn block" data-act="tab" data-v="cards">Учить слова</button>'+
+    '<div class="card"><div class="setrow"><div><div class="h2" style="font-size:18px">Твой уровень</div><div class="sub">'+(S.lv?esc(LVN[S.lv]):'Пока не выбран')+'. Слова подбираются под него.</div></div></div>'+
+    '<div class="chips" style="margin-top:12px">'+LV.map(function(l){return '<button class="chip" data-act="setlv" data-l="'+l+'" aria-pressed="'+(S.lv===l)+'">'+l+'</button>'}).join('')+'</div>'+
+    '<button class="btn soft block" style="margin-top:12px" data-act="starttest">Пройти тест на уровень</button></div>'+
+    '<div class="card setrow"><span class="h2" style="font-size:17px">Цель на день</span><div class="chips">'+
+    [5,10,20].map(function(n){return '<button class="chip" data-act="goal" data-n="'+n+'" aria-pressed="'+(S.goal===n)+'">'+n+'</button>'}).join('')+'</div></div>';
+}
+
+/* ---------- тест уровня ---------- */
+function startTest(){
+  T={i:0,score:{A1:0,A2:0,B1:0,B2:0},opts:null,done:false,picked:-1};
+  renderHome();window.scrollTo(0,0);
+}
+function renderTest(){
+  var el=$('#view-home');
+  if(T.done){
+    var L=T.res;
+    el.innerHTML='<div class="card done"><div class="cat-wrap">'+catSVG('happy')+'</div><h2 class="h2">Твой уровень: '+L+'</h2><p class="muted" style="font-weight:700">'+esc(LVN[L])+'. Верных ответов: '+T.total+' из '+TEST.length+'. Слова ниже этого уровня считаются знакомыми, дальше пойдут новые.</p><button class="btn" data-act="testgo">Учить слова</button><button class="btn soft" data-act="testagain">Пройти ещё раз</button></div>';
+    return;
+  }
+  var q=TEST[T.i];
+  if(!T.opts){T.opts=shuffle(q.o.map(function(x,k){return {t:x,ok:k===q.a}}))}
+  var pk=T.picked,h='';
+  T.opts.forEach(function(o,k){
+    var cls='opt'+(pk>=0?(o.ok?' right':(k===pk?' wrong':'')):'');
+    h+='<button class="'+cls+'" data-act="testpick" data-k="'+k+'"'+(pk>=0?' disabled':'')+' lang="de">'+esc(o.t)+'</button>';
+  });
+  el.innerHTML='<div class="card"><div class="setrow"><div class="h2" style="font-size:18px">Тест на уровень</div><span class="sub">'+(T.i+1)+' / '+TEST.length+'</span></div><div class="bar" style="margin-top:10px"><i style="width:'+Math.round(T.i/TEST.length*100)+'%"></i></div></div>'+
+    '<div class="card qcard"><div class="qtext" lang="de">'+esc(q.q)+'</div><div class="opts">'+h+'</div>'+
+    (pk>=0?'<button class="btn mint block" style="margin-top:14px" data-act="testnext">'+(T.i===TEST.length-1?'Узнать уровень':'Дальше')+'</button>':'<button class="btn soft block" style="margin-top:14px" data-act="testskip">Не знаю</button>')+'</div>'+
+    '<button class="btn soft sm" style="justify-self:center" data-act="testexit">Выйти из теста</button>';
+}
+function testPick(k){
+  if(T.picked>=0)return;
+  T.picked=k;
+  if(T.opts[k]&&T.opts[k].ok)T.score[TEST[T.i].l]++;
+  renderTest();
+}
+function testNext(){
+  if(T.i<TEST.length-1){T.i++;T.opts=null;T.picked=-1;renderTest();window.scrollTo(0,0);return}
+  var lvl='A1',total=0;
+  LV.forEach(function(l){total+=T.score[l]});
+  for(var i=0;i<LV.length;i++){if(T.score[LV[i]]>=3)lvl=LV[i];else break}
+  T.done=true;T.res=lvl;T.total=total;S.lv=lvl;save();renderLvBtn();renderTest();
+}
+/* ---------- слова: режимы как в Quizlet ---------- */
+var R=null,srcSel='new',modeSel='flash',flipped=false,addOpen=false;
+var SRC=[['new','Новые'],['due','Повтор'],['fav','Избранное'],['mine','Мои слова']];
+var MODES=[['flash','Карточки'],['quiz','Тест'],['match','Пары'],['write','Письмо']];
+function nz(s){return s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim()}
+function distract(w,n){
+  var all=allWords().filter(function(x){return x.id!==w.id&&x.b!==w.b&&x.f!==w.f});
+  var same=shuffle(all.filter(function(x){return x.lv===w.lv}));
+  return same.concat(shuffle(all.filter(function(x){return x.lv!==w.lv}))).slice(0,n);
+}
+function renderCards(){if(R)renderRound();else renderSetup()}
+
+function renderSetup(){
+  var cnt={new:poolNew().length,due:poolDue().length,fav:poolFav().length,mine:poolMine().length};
+  var total=allWords().length,seen=seenCount();
+  var h='<div class="card studyhead"><div class="mini cat-wrap">'+catSVG('idle')+'</div><div class="grow"><div class="h2">Слова</div><div class="sub">Встречено '+seen+' из '+total+', выучено '+learnedCount()+'</div><div class="bar"><i style="width:'+Math.round(seen/total*100)+'%"></i></div></div></div>';
+  h+='<div class="card"><div class="h2" style="font-size:18px">Что учим</div><div class="chips seg">'+SRC.map(function(s){return '<button class="chip" data-act="setsrc" data-s="'+s[0]+'" aria-pressed="'+(srcSel===s[0])+'">'+s[1]+' <b>'+cnt[s[0]]+'</b></button>'}).join('')+'</div>';
+  h+='<div class="h2" style="font-size:18px;margin-top:16px">Как учим</div><div class="chips seg">'+MODES.map(function(s){return '<button class="chip" data-act="setmode" data-m="'+s[0]+'" aria-pressed="'+(modeSel===s[0])+'">'+s[1]+'</button>'}).join('')+'</div>';
+  h+='<p class="sub" style="margin-top:12px">'+(srcSel==='new'?(cnt.new?'Новые слова берутся с твоего уровня'+(S.lv?' ('+S.lv+')':'')+' и выше. Раундов можно делать сколько угодно.':'Все слова уже встречались, повторим самые слабые.'):'Раунд: до '+(modeSel==='match'?6:10)+' слов.')+'</p>';
+  h+='<button class="btn block" style="margin-top:12px" data-act="startround">Начать раунд</button></div>';
+  h+='<div class="card"><div class="setrow"><div><div class="h2" style="font-size:18px">Свои слова</div><div class="sub">'+(cnt.mine?cnt.mine+' '+plural(cnt.mine,'слово','слова','слов'):'Добавь слова, которые нужны именно тебе')+'</div></div><button class="btn soft sm" data-act="addtoggle" aria-expanded="'+addOpen+'">'+(addOpen?'Закрыть':'+ Добавить')+'</button></div>';
+  if(addOpen){
+    h+='<form id="addForm" class="addpanel" autocomplete="off" style="margin-top:14px"><div class="field"><label for="fFront">Слово по-немецки (с артиклем)</label><input id="fFront" maxlength="80" required></div><div class="field"><label for="fBack">Перевод</label><input id="fBack" maxlength="80" required></div><button class="btn mint" type="submit">Сохранить слово</button></form>';
+    h+='<div class="mine" style="margin-top:12px">'+poolMine().map(function(c){return '<span>'+esc(c.f)+'<button data-act="delcard" data-id="'+esc(c.id)+'" aria-label="Удалить «'+esc(c.f)+'»">×</button></span>'}).join('')+'</div>';
+  }
+  h+='</div>';
+  $('#view-cards').innerHTML=h;
+}
+
+function startRound(){
+  var pool=getPool(srcSel);
+  if(!pool.length){R=null;$('#view-cards').insertAdjacentHTML('afterbegin','<div class="card empty" role="status">В этом списке пока пусто. Выбери другой.</div>');return}
+  var n=modeSel==='match'?6:10;
+  var list=(srcSel==='new'||srcSel==='due')?pool.slice(0,n):shuffle(pool).slice(0,n);
+  R={src:srcSel,mode:modeSel,list:list,q:list.slice(),done:0,right:0,total:list.length,fin:false,picked:-1,fb:null};
+  flipped=false;
+  if(modeSel==='quiz'){R.items=list.map(function(w){var dir=Math.random()<.5?'de':'ru';return {w:w,dir:dir,opts:shuffle([w].concat(distract(w,3)))}});R.i=0}
+  if(modeSel==='write'){R.i=0;R.hint=false}
+  if(modeSel==='match'){
+    R.tiles=shuffle(list.map(function(w){return {id:w.id,s:'de',t:w.f}}).concat(list.map(function(w){return {id:w.id,s:'ru',t:w.b}})));
+    R.sel=-1;R.ok={};R.mist={};R.bad=null;R.t0=Date.now();
+  }
+  renderRound();window.scrollTo(0,0);
+}
+function head(){
+  var p=R.total?Math.round(R.done/R.total*100):0;
+  return '<div class="card studyhead"><button class="round" data-act="endround" aria-label="Закрыть раунд"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="grow"><div class="h2" style="font-size:18px">'+esc(MODES.filter(function(m){return m[0]===R.mode})[0][1])+'</div><div class="sub">'+R.done+' из '+R.total+'</div><div class="bar"><i style="width:'+p+'%"></i></div></div></div>';
+}
+function renderRound(){
+  if(R.fin){renderSummary();return}
+  var h=head();
+  if(R.mode==='flash')h+=flashHTML();
+  else if(R.mode==='quiz')h+=quizHTML();
+  else if(R.mode==='match')h+=matchHTML();
+  else h+=writeHTML();
+  $('#view-cards').innerHTML=h;
+  if(R.mode==='write'){var i=$('#wIn');if(i&&!R.fb)i.focus({preventScroll:true})}
+}
+function finish(){R.fin=true;renderRound();}
+function renderSummary(){
+  var tip=TIPS[Math.floor(Math.random()*TIPS.length)];
+  var line=R.mode==='match'?('Время: '+Math.round((R.t1-R.t0)/1000)+' с, ошибок: '+Object.keys(R.mist).reduce(function(a,k){return a+R.mist[k]},0)):('Верно с первого раза: '+R.right+' из '+R.total);
+  $('#view-cards').innerHTML='<div class="card done"><div class="cat-wrap">'+catSVG('happy')+'</div><h2 class="h2">Раунд пройден!</h2><p class="muted" style="font-weight:700">'+esc(line)+'</p><div class="tip static"><span class="tipe">'+esc(tip.e)+'</span><span class="tipr">'+esc(tip.r)+'</span></div><button class="btn block" data-act="startround">Следующий раунд</button><button class="btn soft block" data-act="endround">Другие настройки</button></div>';
+}
+
+/* карточки */
+function flashHTML(){
+  var w=R.q[0],fav=!!S.fav[w.id];
+  return '<div class="stage"><div class="spk2"><button class="round'+(fav?' on':'')+'" data-act="fav" data-id="'+w.id+'" aria-pressed="'+fav+'" aria-label="В избранное">'+STAR+'</button>'+(canSpeak()?'<button class="round" data-act="speak" aria-label="Произнести">'+SPK+'</button>':'')+'</div>'+
+  '<div class="flip'+(flipped?' is-flipped':'')+'" id="flip" data-act="flip" role="button" tabindex="0" aria-label="Перевернуть карточку"><div class="flip-in">'+
+  '<div class="face"><div class="tag">'+esc(w.lv==='my'?'Моё слово':w.lv+' · '+w.t)+'</div><div class="word'+(w.f.length>14?' long':'')+'" lang="de">'+esc(w.f)+'</div><div class="tap">нажми, чтобы увидеть перевод</div></div>'+
+  '<div class="face back"><div class="tag">Перевод</div><div class="trans">'+esc(w.b)+'</div><div class="orig" lang="de">'+esc(w.f)+'</div></div></div></div></div>'+
+  '<div class="answers'+(flipped?' show':'')+'" id="answers"><button class="btn soft" data-act="again">Ещё раз</button><button class="btn mint" data-act="know">Знаю</button></div>';
+}
+function flipCard(){
+  if(!R||R.mode!=='flash'||R.fin)return;
+  flipped=!flipped;
+  var f=$('#flip'),a=$('#answers');
+  if(f)f.classList.toggle('is-flipped',flipped);
+  if(a)a.classList.toggle('show',flipped);
+}
+function flashAnswer(known){
+  var w=R.q[0];if(!w)return;
+  if(known){
+    var first=!R.again||!R.again[w.id];
+    grade(w.id,true);R.q.shift();R.done++;if(first)R.right++;
+  }else{
+    R.again=R.again||{};R.again[w.id]=1;grade(w.id,false);R.q.push(R.q.shift());
+  }
+  flipped=false;
+  if(!R.q.length){finish();return}
+  renderRound();
+}
+/* тест */
+function quizHTML(){
+  var it=R.items[R.i],w=it.w,de=it.dir==='de',pk=R.picked;
+  var o=it.opts.map(function(x,k){
+    var ok=x.id===w.id,cls='opt'+(pk>=0?(ok?' right':(k===pk?' wrong':'')):'');
+    return '<button class="'+cls+'" data-act="qpick" data-k="'+k+'"'+(pk>=0?' disabled':'')+(de?'':' lang="de"')+'>'+esc(de?x.b:x.f)+'</button>';
+  }).join('');
+  return '<div class="card qcard"><div class="tag">'+(de?'Выбери перевод':'Как это по-немецки?')+'</div><div class="qtext" '+(de?'lang="de"':'')+'>'+esc(de?w.f:w.b)+(de&&canSpeak()?' <button class="round sm" data-act="speakq" aria-label="Произнести">'+SPK+'</button>':'')+'</div><div class="opts">'+o+'</div>'+
+  (pk>=0?'<button class="btn mint block" style="margin-top:14px" data-act="qnext">'+(R.i===R.items.length-1?'Готово':'Дальше')+'</button>':'')+'</div>';
+}
+function quizPick(k){
+  if(R.picked>=0)return;
+  var it=R.items[R.i],ok=it.opts[k].id===it.w.id;
+  R.picked=k;R.done++;if(ok)R.right++;grade(it.w.id,ok);renderRound();
+}
+function quizNext(){
+  if(R.i>=R.items.length-1){finish();return}
+  R.i++;R.picked=-1;renderRound();
+}
+/* пары */
+function matchHTML(){
+  var t=R.tiles.map(function(x,k){
+    var cls='mt'+(R.ok[k]?' ok':'')+(R.sel===k?' sel':'')+(R.bad&&(R.bad[0]===k||R.bad[1]===k)?' bad':'');
+    return '<button class="'+cls+'" data-act="mtile" data-k="'+k+'"'+(R.ok[k]?' disabled':'')+(x.s==='de'?' lang="de"':'')+'>'+esc(x.t)+'</button>';
+  }).join('');
+  return '<p class="sub" style="text-align:center">Найди пары: слово и его перевод</p><div class="mgrid">'+t+'</div>';
+}
+function matchTap(k){
+  if(R.ok[k]||R.bad)return;
+  if(R.sel<0){R.sel=k;renderRound();return}
+  if(R.sel===k){R.sel=-1;renderRound();return}
+  var a=R.tiles[R.sel],b=R.tiles[k];
+  if(a.id===b.id&&a.s!==b.s){
+    R.ok[R.sel]=1;R.ok[k]=1;R.sel=-1;R.done++;
+    var okFirst=!R.mist[a.id];if(okFirst)R.right++;
+    grade(a.id,okFirst);
+    if(R.done>=R.total){R.t1=Date.now();finish();return}
+    renderRound();
+  }else{
+    R.mist[a.id]=(R.mist[a.id]||0)+1;R.mist[b.id]=(R.mist[b.id]||0)+1;
+    R.bad=[R.sel,k];R.sel=-1;renderRound();
+    setTimeout(function(){if(R){R.bad=null;if(R.mode==='match'&&!R.fin)renderRound()}},550);
+  }
+}
+/* письмо */
+function writeHTML(){
+  var w=R.list[R.i],fb=R.fb,hint=R.hint?('<div class="sub" lang="de">Подсказка: '+esc(w.f.slice(0,Math.min(3,w.f.length)))+'…</div>'):'';
+  var h='<div class="card qcard"><div class="tag">Напиши по-немецки</div><div class="qtext">'+esc(w.b)+'</div>'+hint;
+  if(!fb){
+    h+='<form id="wForm" autocomplete="off"><div class="field"><label for="wIn">Твой ответ</label><input id="wIn" lang="de" autocapitalize="off" spellcheck="false"></div><div class="setrow" style="margin-top:12px"><button class="btn soft sm" type="button" data-act="whint">Подсказка</button><button class="btn mint" type="submit">Проверить</button></div></form>';
+  }else{
+    h+='<div class="fb '+(fb.ok?'good':'bad')+'" role="status"><b lang="de">'+esc(w.f)+'</b><span>'+esc(fb.ok?(fb.note||'Верно!'):'Не совсем. Ты написал: '+(fb.said||'—'))+'</span></div><button class="btn mint block" style="margin-top:14px" data-act="wnext">'+(R.i===R.list.length-1?'Готово':'Дальше')+'</button>';
+  }
+  return h+'</div>';
+}
+function writeCheck(){
+  var w=R.list[R.i],said=($('#wIn').value||'').trim(),a=nz(said),b=nz(w.f),b2=b.replace(/^(der|die|das) /,'');
+  var ok=a===b||(a&&a===b2),note=(ok&&a!==b)?'Верно! Не забывай артикль: '+w.f:'';
+  R.fb={ok:ok,said:said,note:note};R.done++;if(ok&&!R.hint)R.right++;grade(w.id,ok);renderRound();
+}
+function writeNext(){
+  if(R.i>=R.list.length-1){finish();return}
+  R.i++;R.fb=null;R.hint=false;renderRound();
+}
+function addCard(e){
+  e.preventDefault();
+  var f=$('#fFront').value.trim(),b=$('#fBack').value.trim();
+  if(!f||!b)return;
+  S.custom.push({id:'c'+Date.now(),f:f,b:b});
+  save();renderSetup();
+}
+function delCard(id){
+  S.custom=S.custom.filter(function(c){return c.id!==id});
+  delete S.cards[id];delete S.fav[id];
+  save();renderSetup();
+}
+/* ---------- сборники ---------- */
+var collSel='gram',aSel=0;
+var COLLS=[['gram','Грамматика'],['pron','Произношение'],['text','Тексты'],['alpha','Алфавит']];
+function lvPill(l){return '<span class="pill">'+l+'</span>'}
+function renderColl(){
+  var h='<div class="chips seg scrollx">'+COLLS.map(function(c){return '<button class="chip" data-act="collsel" data-c="'+c[0]+'" aria-pressed="'+(collSel===c[0])+'">'+c[1]+'</button>'}).join('')+'</div>';
+  if(collSel==='gram'){
+    h+=GRAM.map(function(g){return '<details class="card acc"><summary><span>'+esc(g.t)+'</span>'+lvPill(g.l)+'</summary><div class="gbody">'+g.h+'</div></details>'}).join('');
+  }else if(collSel==='pron'){
+    h+='<p class="sub">Нажми на слово, чтобы услышать его. Русская запись приблизительная.</p>';
+    h+=PRON.map(function(p){return '<div class="card"><div class="pshead"><span class="ps" lang="de">'+esc(p.s)+'</span></div><p class="pd">'+esc(p.d)+'</p><div class="pw">'+p.w.map(function(x){return '<button class="chip say" data-act="sayw" data-w="'+esc(x[0])+'"><span lang="de">'+esc(x[0])+'</span> <small>'+esc(x[1])+'</small></button>'}).join('')+'</div></div>'}).join('');
+  }else if(collSel==='text'){
+    h+=TEXTS.map(function(t,i){return '<details class="card acc"><summary><span>'+esc(t.t)+'</span>'+lvPill(t.l)+'</summary><div class="gbody"><p class="de" lang="de">'+esc(t.de)+'</p>'+(canSpeak()?'<button class="btn soft sm" data-act="saytext" data-i="'+i+'">Прослушать</button>':'')+'<details class="tr"><summary>Показать перевод</summary><p>'+esc(t.ru)+'</p></details></div></details>'}).join('');
+  }else{
+    h+=alphaHTML();
+  }
+  $('#view-coll').innerHTML=h;
+}
+function alphaHTML(){
+  var ok=S.letters,A=ALPHA,done=A.filter(function(a){return ok[a.c]}).length,cur=A[aSel];
+  var tiles=A.map(function(a,i){
+    return '<button class="tile'+(ok[a.c]?' ok':'')+'" data-act="tile" data-i="'+i+'" aria-pressed="'+(i===aSel)+'" aria-label="'+esc(a.show)+(ok[a.c]?', выучено':'')+'"><b lang="de">'+esc(a.show)+'</b><small>'+esc(a.ru)+'</small></button>';
+  }).join('');
+  return '<div class="card"><div class="setrow"><h2 class="h2">Немецкий алфавит</h2><span class="sub">'+done+' / '+A.length+'</span></div><p class="sub" style="margin-top:6px">Это по желанию: слова можно учить и без алфавита.</p><div class="bar" style="margin-top:10px"><i style="width:'+Math.round(done/A.length*100)+'%"></i></div></div>'+
+  '<div class="card detail"><div class="big" lang="de">'+esc(cur.show)+'</div><div class="dinfo"><div class="rom">'+esc(cur.c)+'</div><div class="ruread">называется: «'+esc(cur.ru)+'»</div>'+(cur.note?'<p class="note">'+esc(cur.note)+'</p>':'')+'</div>'+
+  '<div class="dbtns">'+(canSpeak()?'<button class="round" data-act="sayw" data-w="'+esc(cur.c)+'" aria-label="Произнести">'+SPK+'</button>':'')+'<button class="btn '+(ok[cur.c]?'soft':'mint')+'" data-act="learn">'+(ok[cur.c]?'Выучено ✓':'Запомнил')+'</button></div></div>'+
+  '<div class="grid">'+tiles+'</div>';
+}
+/* ---------- чат с котёнком Мокко ---------- */
+var CH={turns:[],busy:false,ctl:null,sample:null,checked:false,topic:'',err:''};
+var TOPICS=['Знакомство','В кафе','Погода','Хобби','Путешествие'];
+function initChat(){
+  if(CH.checked)return;
+  CH.checked=true;
+  try{
+    if(!window.claude||!window.claude.use){CH.sample=null;CH.res=true;return}
+    window.claude.use('sample').then(function(s){CH.sample=s||null;CH.res=true;if(view==='chat'&&!CH.busy)renderChat()}).catch(function(){CH.sample=null;CH.res=true;if(view==='chat')renderChat()});
+  }catch(e){CH.sample=null;CH.res=true}
+}
+function bubbleHTML(t,i){
+  var me=t.role==='user';
+  return '<div class="msg '+(me?'me':'cat')+'"><div class="mb" '+(me?'lang="de"':'')+'>'+esc(t.content)+'</div>'+(!me&&canSpeak()?'<button class="round sm" data-act="saymsg" data-i="'+i+'" aria-label="Произнести">'+SPK+'</button>':'')+'</div>';
+}
+function renderChat(){
+  initChat();
+  var h='<div class="card studyhead"><div class="mini cat-wrap kit">'+catSVG(CH.busy?'idle':'happy',1)+'</div><div class="grow"><div class="h2">Мокко</div><div class="sub">Коричневый британский котёнок. Пиши по-немецки, он ответит и поправит ошибки.</div></div></div>';
+  if(!CH.sample){
+    h+='<div class="card empty" role="status">'+(CH.res?'Мокко пока спит: чат доступен в веб-версии приложения.':'Мокко просыпается…')+'</div>';
+    $('#view-chat').innerHTML=h;return;
+  }
+  h+='<div class="card chatlog" id="chatLog" aria-live="polite">';
+  if(!CH.turns.length){
+    h+='<p class="sub" style="text-align:center">Выбери тему или просто напиши «Hallo!».</p><div class="chips" style="justify-content:center;margin-top:10px">'+TOPICS.map(function(t){return '<button class="chip" data-act="topic" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join('')+'</div>';
+  }else{
+    h+=CH.turns.map(bubbleHTML).join('');
+  }
+  h+='<div id="pending"></div></div>';
+  if(CH.err)h+='<div class="card empty" role="status">'+esc(CH.err)+'</div>';
+  h+='<form id="chatForm" class="chatform" autocomplete="off"><input id="chIn" lang="de" placeholder="Schreib etwas…" maxlength="400" aria-label="Сообщение"'+(CH.busy?' disabled':'')+'>'+(CH.busy?'<button class="btn soft" type="button" data-act="chstop">Стоп</button>':'<button class="btn" type="submit">Отправить</button>')+'</form>';
+  if(CH.turns.length&&!CH.busy)h+='<button class="btn soft sm" style="justify-self:center" data-act="chnew">Новый разговор</button>';
+  $('#view-chat').innerHTML=h;
+  var lg=$('#chatLog');if(lg)lg.scrollTop=lg.scrollHeight;
+}
+function chatRules(){
+  return 'Ты Мокко, дружелюбный коричневый британский котёнок и собеседник для практики немецкого. Уровень ученика: '+(S.lv||'A1')+'. '+
+  'Отвечай по-немецки, одним-тремя короткими предложениями на этом уровне, и задай один простой вопрос'+(CH.topic?' по теме «'+CH.topic+'»':'')+'. '+
+  'Если в последнем сообщении ученика есть ошибки, после ответа добавь отдельной строкой «Поправка:» с исправленной фразой и очень коротким пояснением по-русски. '+
+  'Если ученик пишет по-русски или просит помощи, коротко объясни по-русски и вернись к немецкому. '+
+  'Иногда мяукай словом «miau». Без эмодзи и без markdown, обычный текст.';
+}
+function chatSend(text){
+  text=(text||'').trim();
+  if(!text||CH.busy||!CH.sample)return;
+  CH.err='';
+  CH.turns.push({role:'user',content:text});
+  var hist=CH.turns.slice(-12);
+  while(hist.length&&hist[0].role!=='user')hist.shift();
+  var input=[{role:'user',content:chatRules()},{role:'assistant',content:'Miau! Verstanden.'}].concat(hist);
+  CH.busy=true;renderChat();
+  var pend=$('#pending');if(pend)pend.innerHTML='<div class="msg cat"><div class="mb" id="pbub">Мокко думает…</div></div>';
+  var lg=$('#chatLog');if(lg)lg.scrollTop=lg.scrollHeight;
+  CH.ctl=new AbortController();
+  var got='';
+  CH.sample(input,{cache:false,modelTier:'quick',signal:CH.ctl.signal,onText:function(x){got=x.text;var b=$('#pbub');if(b){b.textContent=got;var l=$('#chatLog');if(l)l.scrollTop=l.scrollHeight}}})
+  .then(function(r){chatDone((r&&r.text)||got,true)})
+  .catch(function(e){
+    var c=e&&e.code,part=(e&&e.text)||got;
+    if(c==='cancelled'){chatDone(part,false);return}
+    if(part){chatDone(part,false)}else{CH.turns.pop()}
+    CH.err=c==='not_granted'?'Нужно разрешить Claude отвечать в этом чате.':c==='rate_limited'?'Слишком часто. Подожди немного и напиши снова.':'Мокко не смог ответить. Попробуй ещё раз.';
+    CH.busy=false;renderChat();
+  });
+}
+function chatDone(text,ok){
+  CH.busy=false;CH.ctl=null;
+  if(text){CH.turns.push({role:'assistant',content:text.trim()})}else{CH.turns.pop()}
+  if(ok&&text){var t=today();S.days[t]=(S.days[t]||0)+1;save()}
+  renderChat();
+}
+/* ---------- календарь ---------- */
+var now0=new Date(),calY=now0.getFullYear(),calM=now0.getMonth(),calSel=today();
+function renderCal(){
+  var first=new Date(calY,calM,1),lead=(first.getDay()+6)%7,dim=new Date(calY,calM+1,0).getDate();
+  var t=today(),g=S.goal,cells='',i,active=0;
+  for(i=0;i<lead;i++)cells+='<div class="day blank"></div>';
+  for(i=1;i<=dim;i++){
+    var key=calY+'-'+pad(calM+1)+'-'+pad(i),n=S.days[key]||0;
+    if(n>0)active++;
+    var cls='day'+(n>=g?' full':n>0?' some':'')+(key===t?' today':'')+(key>t?' future':'');
+    cells+='<button class="'+cls+'" data-act="calday" data-k="'+key+'" aria-pressed="'+(key===calSel)+'" aria-label="'+i+' '+MG[calM]+(n?', '+n+' '+plural(n,'карточка','карточки','карточек'):'')+'"><span>'+i+'</span><svg class="paw" viewBox="0 0 24 24"><use href="#paw"/></svg></button>';
+  }
+  var atNow=(calY===now0.getFullYear()&&calM===now0.getMonth());
+  var info='';
+  if(calSel&&calSel.slice(0,7)===calY+'-'+pad(calM+1)){
+    var sd=parseD(calSel),sn=S.days[calSel]||0;
+    info=sd.getDate()+' '+MG[sd.getMonth()]+' — '+(sn?sn+' '+plural(sn,'карточка','карточки','карточек'):(calSel>t?'ещё впереди':'отдыхали'));
+  }
+  var anyActivity=Object.keys(S.days).some(function(k){return S.days[k]>0});
+  $('#view-cal').innerHTML=
+    '<div class="card"><div class="calhead"><button class="round" data-act="calprev" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button>'+
+    '<h2 class="h2">'+MN[calM]+' '+calY+'</h2>'+
+    '<button class="round" data-act="calnext" aria-label="Следующий месяц"'+(atNow?' disabled':'')+'><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button></div>'+
+    '<div class="dow"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>'+
+    '<div class="days">'+cells+'</div>'+
+    '<div class="dayinfo" aria-live="polite">'+esc(info||(anyActivity?'':'Первая лапка появится после первой карточки.'))+'</div>'+
+    '<div class="legend"><span><svg class="paw" viewBox="0 0 24 24" style="fill:var(--pink)"><use href="#paw"/></svg>цель выполнена</span><span><svg class="paw" viewBox="0 0 24 24" style="fill:var(--pink-soft);stroke:var(--pink);stroke-width:1.6"><use href="#paw"/></svg>немного позанимались</span></div></div>'+
+    '<div class="card stats"><div><b>'+streak()+'</b><span>серия, дн.</span></div><div><b>'+bestStreak()+'</b><span>рекорд, дн.</span></div><div><b>'+active+'</b><span>дней в месяце</span></div></div>';
+}
+
+/* ---------- события ---------- */
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]');
+  if(!el)return;
+  var a=el.dataset.act,d=el.dataset;
+  switch(a){
+    case 'tab':go(d.v);break;
+    case 'lvl':go('home');break;
+    case 'goal':S.goal=+d.n;save();renderHome();break;
+    case 'tip':tipN++;renderHome();break;
+    case 'setlv':S.lv=d.l;save();renderLvBtn();renderHome();break;
+    case 'starttest':startTest();break;
+    case 'testpick':testPick(+d.k);break;
+    case 'testskip':testPick(99);break;
+    case 'testnext':testNext();break;
+    case 'testgo':T=null;go('cards');break;
+    case 'testagain':startTest();break;
+    case 'testexit':T=null;renderHome();break;
+    case 'setsrc':srcSel=d.s;renderSetup();break;
+    case 'setmode':modeSel=d.m;renderSetup();break;
+    case 'startround':startRound();break;
+    case 'endround':R=null;flipped=false;renderCards();break;
+    case 'flip':flipCard();break;
+    case 'again':flashAnswer(false);break;
+    case 'know':flashAnswer(true);break;
+    case 'fav':if(S.fav[d.id])delete S.fav[d.id];else S.fav[d.id]=1;save();renderRound();break;
+    case 'speak':if(R&&R.q&&R.q[0])speak(R.q[0].f);break;
+    case 'speakq':if(R&&R.items)speak(R.items[R.i].w.f);break;
+    case 'qpick':quizPick(+d.k);break;
+    case 'qnext':quizNext();break;
+    case 'mtile':matchTap(+d.k);break;
+    case 'whint':R.hint=true;renderRound();break;
+    case 'wnext':writeNext();break;
+    case 'addtoggle':addOpen=!addOpen;renderSetup();break;
+    case 'delcard':delCard(d.id);break;
+    case 'collsel':collSel=d.c;renderColl();break;
+    case 'sayw':speak(d.w);break;
+    case 'saytext':speak(TEXTS[+d.i].de);break;
+    case 'tile':aSel=+d.i;renderColl();break;
+    case 'learn':var c=ALPHA[aSel].c;if(S.letters[c])delete S.letters[c];else S.letters[c]=1;save();renderColl();break;
+    case 'topic':CH.topic=d.t;chatSend('Hallo! Lass uns über das Thema „'+d.t+'“ sprechen.');break;
+    case 'chstop':if(CH.ctl)CH.ctl.abort();break;
+    case 'chnew':CH.turns=[];CH.topic='';CH.err='';renderChat();break;
+    case 'saymsg':speak(CH.turns[+d.i].content.split('Поправка:')[0]);break;
+    case 'calprev':calM--;if(calM<0){calM=11;calY--}renderCal();break;
+    case 'calnext':calM++;if(calM>11){calM=0;calY++}renderCal();break;
+    case 'calday':calSel=d.k;renderCal();break;
+  }
+});
+document.addEventListener('submit',function(e){
+  var id=e.target.id;
+  if(id==='addForm')addCard(e);
+  else if(id==='wForm'){e.preventDefault();writeCheck()}
+  else if(id==='chatForm'){e.preventDefault();var i=$('#chIn');if(i){var v=i.value;i.value='';chatSend(v)}}
+});
+document.addEventListener('keydown',function(e){
+  if(view!=='cards'||!R||R.mode!=='flash'||R.fin)return;
+  var ae=document.activeElement;
+  if(ae&&ae!==document.body&&ae.id!=='flip')return;
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();flipCard()}
+  else if(flipped&&(e.key==='ArrowLeft'||e.key==='1'))flashAnswer(false);
+  else if(flipped&&(e.key==='ArrowRight'||e.key==='2'))flashAnswer(true);
+});
+
+renderLvBtn();
+go('home');
+initRemote();
+})();
+
+</script>
+</body></html>
